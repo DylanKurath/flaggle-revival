@@ -11,6 +11,8 @@ export interface SavedDailyState {
   /** Guessed flag codes in chronological order (oldest first: #1, #2, ...) */
   guessCodes: string[];
   status: RoundStatus;
+  /** IDs of hints the user explicitly clicked to reveal */
+  revealedHintIds?: string[];
 }
 
 /**
@@ -94,6 +96,9 @@ export function loadSavedDailyState(
       targetCode: parsed.targetCode,
       guessCodes: parsed.guessCodes.filter((c): c is string => typeof c === 'string'),
       status: parsed.status,
+      revealedHintIds: Array.isArray(parsed.revealedHintIds)
+        ? parsed.revealedHintIds.filter((id): id is string => typeof id === 'string')
+        : [],
     };
   } catch {
     return null;

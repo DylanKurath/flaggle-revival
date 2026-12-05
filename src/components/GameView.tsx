@@ -2,13 +2,13 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import {
   Shuffle,
   Flag,
-  EyeOff,
+  CircleX,
   Eye,
   Lock,
   SlidersHorizontal,
   Sparkles,
   HelpCircle,
-  Flame,
+  Skull,
   Calendar,
   Lightbulb,
 } from 'lucide-react';
@@ -413,7 +413,7 @@ export function GameView({
                   : 'border-zinc-300 bg-white text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900'
               }`}
             >
-              <Flame
+              <Skull
                 className={`h-3.5 w-3.5 ${
                   hardMode ? 'text-amber-600' : 'text-zinc-400'
                 }`}
@@ -440,7 +440,7 @@ export function GameView({
                 onClick={handleGiveUp}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700"
               >
-                <EyeOff className="h-3.5 w-3.5" />
+                <CircleX className="h-3.5 w-3.5" />
                 Give Up
               </button>
             )}
@@ -635,11 +635,7 @@ export function GameView({
 
           {guesses.length === 0 ? (
             <div className="rounded-2xl border border-zinc-200 bg-zinc-50/60 px-6 py-10 text-center text-sm text-zinc-500">
-              Enter any country above to compare its normalized color mask
-              against the hidden flag. Matching regions appear in{' '}
-              <span className="font-semibold text-emerald-600">green</span>;
-              non-matching regions appear in{' '}
-              <span className="font-semibold text-zinc-900">black</span>.
+              You haven't made any guesses yet.
             </div>
           ) : (
             <div className="flex flex-col gap-3">
@@ -719,7 +715,7 @@ export function GameView({
                 <span>Round complete.</span>
               ) : nextLockedHint ? (
                 <>
-                  Next hint (<strong className="text-zinc-900">{nextLockedHint.label}</strong>) in{' '}
+                  Next hint in{' '}
                   <strong className="text-emerald-700">
                     {nextLockedHint.unlockAt - guesses.length}{' '}
                     {nextLockedHint.unlockAt - guesses.length === 1

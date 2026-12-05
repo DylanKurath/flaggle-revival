@@ -7,9 +7,16 @@ import {
   Sparkles,
   HelpCircle,
   Flame,
+  Calendar,
 } from 'lucide-react';
 import type { FlagEntry, GuessEntry } from '../types';
 import { compareFlagMasks } from '../lib/maskEngine';
+import {
+  getDailyFlag,
+  loadSavedDailyState,
+  saveDailyState,
+  type RoundStatus,
+} from '../lib/daily';
 import { CountryAutocomplete } from './CountryAutocomplete';
 
 interface GameViewProps {
@@ -17,6 +24,8 @@ interface GameViewProps {
   maskCacheVersion: number;
   onInspectFlag?: (code: string) => void;
 }
+
+type GameMode = 'daily' | 'random';
 
 function pickRandomFlag(pool: FlagEntry[], excludeCode?: string): FlagEntry {
   const candidates =
@@ -27,18 +36,127 @@ function pickRandomFlag(pool: FlagEntry[], excludeCode?: string): FlagEntry {
   return candidates[idx];
 }
 
+function formatDateLabel(dateKey: string): string {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
 export function GameView({
   allFlags,
   maskCacheVersion,
   onInspectFlag,
 }: GameViewProps) {
-  const [targetFlag, setTargetFlag] = useState<FlagEntry>(() =>
-    pickRandomFlag(allFlags)
+  const flagsByCode = useMemo(
+    () => new Map(allFlags.map((f) => [f.code, f])),
+    [allFlags]
   );
+
+  // Determine today's deterministic daily flag (same for everyone visiting today)
+  const dailyInfo = useMemo(() => getDailyFlag(allFlags), [allFlags]);
+  const initialSavedDaily = useMemo(
+    () => loadSavedDailyState(dailyInfo.dateKey, dailyInfo.flag.code),
+    [dailyInfo.dateKey, dailyInfo.flag.code]
+  );
+
+  const [mode, setMode] = useState<GameMode>('daily');
+  const [targetFlag, setTargetFlag] = useState<FlagEntry>(dailyInfo.flag);
   const [guesses, setGuesses] = useState<GuessEntry[]>([]);
-  const [status, setStatus] = useState<'playing' | 'won' | 'gave_up'>('playing');
+  const [status, setStatus] = useState<RoundStatus>(
+    initialSavedDaily?.status ?? 'playing'
+  );
+  const [dailyCompleted, setDailyCompleted] = useState<boolean>(
+    initialSavedDaily ? initialSavedDaily.status !== 'playing' : false
+  );
+  const [isRestoringDaily, setIsRestoringDaily] = useState<boolean>(
+    Boolean(initialSavedDaily && initialSavedDaily.guessCodes.length > 0)
+  );
   const [hardMode, setHardMode] = useState(false);
   const [isComparing, setIsComparing] = useState(false);
+
+  // Restore saved daily guesses (recomputing green/black masks from stored codes)
+  const restoreDailyRound = useCallback(
+    async (cacheVersion: number) => {
+      const saved = loadSavedDailyState(dailyInfo.dateKey, dailyInfo.flag.code);
+      setMode('daily');
+      setTargetFlag(dailyInfo.flag);
+
+      if (!saved) {
+        setGuesses([]);
+        setStatus('playing');
+        setDailyCompleted(false);
+        setIsRestoringDaily(false);
+        return;
+      }
+
+      setStatus(saved.status);
+      setDailyCompleted(saved.status !== 'playing');
+
+      const validFlags = saved.guessCodes
+        .map((code) => flagsByCode.get(code))
+        .filter((f): f is FlagEntry => Boolean(f));
+
+      if (validFlags.length === 0) {
+        setGuesses([]);
+        setIsRestoringDaily(false);
+        return;
+      }
+
+      setIsRestoringDaily(true);
+      try {
+        const restored = await Promise.all(
+          validFlags.map(async (flag, idx) => ({
+            guessNumber: idx + 1,
+            flag,
+            comparison: await compareFlagMasks(
+              flag.code,
+              dailyInfo.flag.code,
+              cacheVersion
+            ),
+            isCorrect: flag.code === dailyInfo.flag.code,
+          }))
+        );
+        // Display newest first
+        setGuesses(restored.reverse());
+      } finally {
+        setIsRestoringDaily(false);
+      }
+    },
+    [dailyInfo.dateKey, dailyInfo.flag, flagsByCode]
+  );
+
+  // Hydrate saved daily guesses on initial mount
+  useEffect(() => {
+    if (!initialSavedDaily || initialSavedDaily.guessCodes.length === 0) return;
+    let cancelled = false;
+    (async () => {
+      const validFlags = initialSavedDaily.guessCodes
+        .map((code) => flagsByCode.get(code))
+        .filter((f): f is FlagEntry => Boolean(f));
+
+      const restored = await Promise.all(
+        validFlags.map(async (flag, idx) => ({
+          guessNumber: idx + 1,
+          flag,
+          comparison: await compareFlagMasks(
+            flag.code,
+            dailyInfo.flag.code,
+            0
+          ),
+          isCorrect: flag.code === dailyInfo.flag.code,
+        }))
+      );
+      if (!cancelled) {
+        setGuesses(restored.reverse());
+        setIsRestoringDaily(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [dailyInfo.flag.code, flagsByCode, initialSavedDaily]);
 
   const guessedCodes = useMemo(
     () => new Set(guesses.map((g) => g.flag.code)),
@@ -47,13 +165,15 @@ export function GameView({
 
   const latestGuess = guesses[0] ?? null;
 
-  const startNewGame = useCallback(() => {
+  const startRandomGame = useCallback(() => {
     const next = pickRandomFlag(allFlags, targetFlag.code);
+    setMode('random');
     setTargetFlag(next);
     setGuesses([]);
     setStatus('playing');
   }, [allFlags, targetFlag.code]);
 
+  // Re-compute displayed comparison images if masks were edited in the Inspector
   useEffect(() => {
     if (maskCacheVersion === 0 || guesses.length === 0) return;
     let cancelled = false;
@@ -77,7 +197,14 @@ export function GameView({
   }, [maskCacheVersion]);
 
   async function handleGuess(flag: FlagEntry) {
-    if (status !== 'playing' || isComparing || guessedCodes.has(flag.code)) return;
+    if (
+      status !== 'playing' ||
+      isComparing ||
+      isRestoringDaily ||
+      guessedCodes.has(flag.code)
+    ) {
+      return;
+    }
 
     setIsComparing(true);
     try {
@@ -93,10 +220,27 @@ export function GameView({
         comparison,
         isCorrect,
       };
-      setGuesses((prev) => [entry, ...prev]);
+      const nextGuesses = [entry, ...guesses];
+      const nextStatus: RoundStatus = isCorrect ? 'won' : 'playing';
 
+      setGuesses(nextGuesses);
       if (isCorrect) {
         setStatus('won');
+        if (mode === 'daily') {
+          setDailyCompleted(true);
+        }
+      }
+
+      if (mode === 'daily') {
+        const chronologicalCodes = [...nextGuesses]
+          .reverse()
+          .map((g) => g.flag.code);
+        saveDailyState({
+          dateKey: dailyInfo.dateKey,
+          targetCode: dailyInfo.flag.code,
+          guessCodes: chronologicalCodes,
+          status: nextStatus,
+        });
       }
     } finally {
       setIsComparing(false);
@@ -106,42 +250,79 @@ export function GameView({
   function handleGiveUp() {
     if (status !== 'playing') return;
     setStatus('gave_up');
+
+    if (mode === 'daily') {
+      setDailyCompleted(true);
+      const chronologicalCodes = [...guesses]
+        .reverse()
+        .map((g) => g.flag.code);
+      saveDailyState({
+        dateKey: dailyInfo.dateKey,
+        targetCode: dailyInfo.flag.code,
+        guessCodes: chronologicalCodes,
+        status: 'gave_up',
+      });
+    }
   }
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       {/* Top Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={hardMode}
-          onClick={() => setHardMode((v) => !v)}
-          title="Hide the flags of your guesses for an extra challenge"
-          className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-            hardMode
-              ? 'border-amber-400 bg-amber-50 text-amber-800'
-              : 'border-zinc-300 bg-white text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900'
-          }`}
-        >
-          <Flame
-            className={`h-3.5 w-3.5 ${
-              hardMode ? 'text-amber-600' : 'text-zinc-400'
-            }`}
-          />
-          <span>Hard Mode</span>
-          <span
-            className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
-              hardMode ? 'bg-amber-500' : 'bg-zinc-300'
+        <div className="flex flex-wrap items-center gap-2">
+          {mode === 'daily' ? (
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800">
+              <Calendar className="h-3.5 w-3.5 text-emerald-600" />
+              Daily Flag · {formatDateLabel(dailyInfo.dateKey)}
+            </span>
+          ) : (
+            <>
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-700">
+                <Shuffle className="h-3.5 w-3.5 text-zinc-500" />
+                Random Mode
+              </span>
+              <button
+                type="button"
+                onClick={() => restoreDailyRound(maskCacheVersion)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+              >
+                <Calendar className="h-3.5 w-3.5 text-emerald-600" />
+                Daily Flag
+              </button>
+            </>
+          )}
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={hardMode}
+            onClick={() => setHardMode((v) => !v)}
+            title="Hide the flags of your guesses for an extra challenge"
+            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+              hardMode
+                ? 'border-amber-400 bg-amber-50 text-amber-800'
+                : 'border-zinc-300 bg-white text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900'
             }`}
           >
-            <span
-              className={`h-3 w-3 rounded-full bg-white shadow-xs transition-transform ${
-                hardMode ? 'translate-x-3' : 'translate-x-0'
+            <Flame
+              className={`h-3.5 w-3.5 ${
+                hardMode ? 'text-amber-600' : 'text-zinc-400'
               }`}
             />
-          </span>
-        </button>
+            <span>Hard Mode</span>
+            <span
+              className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
+                hardMode ? 'bg-amber-500' : 'bg-zinc-300'
+              }`}
+            >
+              <span
+                className={`h-3 w-3 rounded-full bg-white shadow-xs transition-transform ${
+                  hardMode ? 'translate-x-3' : 'translate-x-0'
+                }`}
+              />
+            </span>
+          </button>
+        </div>
 
         <div className="flex items-center gap-2">
           {status === 'playing' && (
@@ -154,14 +335,16 @@ export function GameView({
               Give Up
             </button>
           )}
-          <button
-            type="button"
-            onClick={startNewGame}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-500"
-          >
-            <Shuffle className="h-3.5 w-3.5" />
-            New Flag
-          </button>
+          {(mode === 'random' || dailyCompleted) && (
+            <button
+              type="button"
+              onClick={startRandomGame}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-500"
+            >
+              <Shuffle className="h-3.5 w-3.5" />
+              {mode === 'daily' ? 'Play Random Flag' : 'New Random Flag'}
+            </button>
+          )}
         </div>
       </div>
 
@@ -176,7 +359,11 @@ export function GameView({
               <div className="flex flex-col items-center gap-2 text-zinc-400">
                 <HelpCircle className="h-12 w-12 text-emerald-600/80" />
                 <span className="text-sm font-semibold uppercase tracking-wider text-zinc-500">
-                  Hidden Flag
+                  {isRestoringDaily
+                    ? 'Loading Daily Progress...'
+                    : mode === 'daily'
+                      ? "Today's Hidden Flag"
+                      : 'Hidden Flag'}
                 </span>
               </div>
             </div>
@@ -257,14 +444,23 @@ export function GameView({
               <>
                 <Sparkles className="h-5 w-5 text-emerald-600" />
                 <span className="text-emerald-800">
-                  Solved in {guesses.length}{' '}
-                  {guesses.length === 1 ? 'guess' : 'guesses'}!
+                  {mode === 'daily'
+                    ? `Daily Flag solved in ${guesses.length} ${
+                        guesses.length === 1 ? 'guess' : 'guesses'
+                      }!`
+                    : `Solved in ${guesses.length} ${
+                        guesses.length === 1 ? 'guess' : 'guesses'
+                      }!`}
                 </span>
               </>
             ) : (
               <>
                 <Flag className="h-5 w-5 text-zinc-500" />
-                <span className="text-zinc-600">The hidden flag was:</span>
+                <span className="text-zinc-600">
+                  {mode === 'daily'
+                    ? "Today's hidden flag was:"
+                    : 'The hidden flag was:'}
+                </span>
               </>
             )}
           </div>
@@ -286,11 +482,11 @@ export function GameView({
           <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
-              onClick={startNewGame}
+              onClick={startRandomGame}
               className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-500"
             >
               <Shuffle className="h-4 w-4" />
-              Play Next Flag
+              Play Random Flag
             </button>
             {onInspectFlag && (
               <button
@@ -311,12 +507,12 @@ export function GameView({
         <CountryAutocomplete
           flags={allFlags}
           guessedCodes={guessedCodes}
-          disabled={status !== 'playing' || isComparing}
+          disabled={status !== 'playing' || isComparing || isRestoringDaily}
           onSelect={handleGuess}
           placeholder={
             status === 'playing'
               ? 'Guess a country or territory...'
-              : 'Start a new flag to keep playing'
+              : 'Play a random flag to keep playing'
           }
         />
       </div>

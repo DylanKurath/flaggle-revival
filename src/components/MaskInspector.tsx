@@ -250,7 +250,7 @@ export function MaskInspector({
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-5">
       {/* Top Filter & Palette Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4">
+      <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative min-w-[220px] flex-1 max-w-md">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
@@ -259,7 +259,7 @@ export function MaskInspector({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search 250 flags by name, code, or alias..."
-              className="w-full rounded-xl border border-zinc-300 bg-white py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-zinc-300 bg-white py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500"
             />
           </div>
 
@@ -269,8 +269,8 @@ export function MaskInspector({
               onClick={() => setOnlyOverridden((v) => !v)}
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                 onlyOverridden
-                  ? 'border-amber-400 bg-amber-50 text-amber-800'
-                  : 'border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-100'
+                  ? 'border-amber-400 bg-amber-50 text-amber-800 dark:border-amber-500/50 dark:bg-amber-500/15 dark:text-amber-300'
+                  : 'border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800'
               }`}
             >
               Overridden ({Object.keys(overridesMap).length})
@@ -278,7 +278,7 @@ export function MaskInspector({
             <button
               type="button"
               onClick={handleExportOverrides}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               <Download className="h-3.5 w-3.5" />
               Export Overrides JSON
@@ -294,7 +294,7 @@ export function MaskInspector({
             className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
               colorFilter === 'all'
                 ? 'bg-emerald-600 text-white'
-                : 'border border-zinc-200 bg-white text-zinc-600 hover:text-zinc-900'
+                : 'border border-zinc-200 bg-white text-zinc-600 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200'
             }`}
           >
             All colors ({allFlags.length})
@@ -308,8 +308,8 @@ export function MaskInspector({
                 onClick={() => setColorFilter(active ? 'all' : color.id)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-zinc-900 text-white'
-                    : 'border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100'
+                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
+                    : 'border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800'
                 }`}
               >
                 <span
@@ -327,9 +327,9 @@ export function MaskInspector({
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Left: Flag + Mask Gallery */}
         <div className="lg:col-span-7">
-          <div className="mb-2 flex items-center justify-between text-xs text-zinc-500">
+          <div className="mb-2 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
             <span>
-              Showing <strong className="text-zinc-900">{filteredFlags.length}</strong>{' '}
+              Showing <strong className="text-zinc-900 dark:text-zinc-100">{filteredFlags.length}</strong>{' '}
               flags (click any flag to inspect or remap colors)
             </span>
           </div>
@@ -350,8 +350,8 @@ export function MaskInspector({
                   onClick={() => setSelectedCode(flag.code)}
                   className={`flex flex-col gap-2 rounded-xl border p-2.5 text-left transition-all ${
                     isSelected
-                      ? 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500/40'
-                      : 'border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50'
+                      ? 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500/40 dark:bg-emerald-950/30'
+                      : 'border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700 dark:hover:bg-zinc-900'
                   }`}
                 >
                   <div className="grid grid-cols-2 gap-1.5">
@@ -359,18 +359,18 @@ export function MaskInspector({
                       src={flag.flagUrl}
                       alt={flag.name}
                       loading="lazy"
-                      className="aspect-4/3 w-full rounded border border-zinc-200 object-cover"
+                      className="aspect-4/3 w-full rounded border border-zinc-200 object-cover dark:border-zinc-800"
                     />
                     <img
                       src={maskSrc}
                       alt={`${flag.name} mask`}
                       loading="lazy"
-                      className="pixel-mask aspect-4/3 w-full rounded border border-zinc-200 object-cover"
+                      className="pixel-mask aspect-4/3 w-full rounded border border-zinc-200 object-cover dark:border-zinc-800"
                     />
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-semibold text-zinc-900">
+                      <div className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                         {flag.name}
                       </div>
                       <div className="mt-1 flex items-center gap-1">
@@ -378,18 +378,18 @@ export function MaskInspector({
                           <span
                             key={c.id}
                             title={`${PALETTE_BY_ID[c.id].label}: ${c.percent}%`}
-                            className="h-2.5 w-2.5 rounded-full border border-zinc-300"
+                            className="h-2.5 w-2.5 rounded-full border border-zinc-300 dark:border-zinc-600"
                             style={{ backgroundColor: PALETTE_BY_ID[c.id].hex }}
                           />
                         ))}
                       </div>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="font-mono text-[10px] uppercase text-zinc-400">
+                      <span className="font-mono text-[10px] uppercase text-zinc-400 dark:text-zinc-500">
                         {flag.code}
                       </span>
                       {isEdited && (
-                        <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
+                        <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
                           Custom
                         </span>
                       )}
@@ -403,20 +403,20 @@ export function MaskInspector({
 
         {/* Right: Sticky Flag Inspector & Remapper */}
         {selectedFlag && (
-          <div className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 lg:col-span-5 lg:sticky lg:top-20 lg:self-start">
+          <div className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 lg:col-span-5 lg:sticky lg:top-20 lg:self-start dark:border-zinc-800 dark:bg-zinc-900/80">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h2 className="text-lg font-bold text-zinc-900">
+                <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
                   {selectedFlag.name}
                 </h2>
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
                   Code: <span className="font-mono uppercase">{selectedFlag.code}</span>{' '}
                   · {selectedFlag.continent} ·{' '}
                   {selectedFlag.isSovereign ? 'Sovereign State' : 'Territory'}
                 </p>
               </div>
               {hasUnsavedChanges && (
-                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
                   Unsaved preview
                 </span>
               )}
@@ -425,17 +425,17 @@ export function MaskInspector({
             {/* Side-by-side Original vs 10-Color Mask */}
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   Original SVG
                 </span>
                 <img
                   src={selectedFlag.flagUrl}
                   alt={selectedFlag.name}
-                  className="aspect-4/3 w-full rounded-lg border border-zinc-300 object-cover"
+                  className="aspect-4/3 w-full rounded-lg border border-zinc-300 object-cover dark:border-zinc-700"
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   10-Color Mask
                 </span>
                 <img
@@ -446,14 +446,14 @@ export function MaskInspector({
                       : selectedFlag.maskUrl)
                   }
                   alt={`${selectedFlag.name} normalized color mask`}
-                  className="pixel-mask aspect-4/3 w-full rounded-lg border border-zinc-300 object-cover"
+                  className="pixel-mask aspect-4/3 w-full rounded-lg border border-zinc-300 object-cover dark:border-zinc-700"
                 />
               </div>
             </div>
 
             {/* Canonical Color Breakdown Bar */}
             <div className="flex flex-col gap-1.5">
-              <div className="flex h-3 w-full overflow-hidden rounded-full border border-zinc-300">
+              <div className="flex h-3 w-full overflow-hidden rounded-full border border-zinc-300 dark:border-zinc-700">
                 {displayedColors.map((c) => (
                   <div
                     key={c.id}
@@ -465,11 +465,11 @@ export function MaskInspector({
                   />
                 ))}
               </div>
-              <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-zinc-700">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-zinc-700 dark:text-zinc-300">
                 {displayedColors.map((c) => (
                   <span key={c.id} className="inline-flex items-center gap-1">
                     <span
-                      className="h-2.5 w-2.5 rounded-full border border-zinc-400"
+                      className="h-2.5 w-2.5 rounded-full border border-zinc-400 dark:border-zinc-600"
                       style={{ backgroundColor: PALETTE_BY_ID[c.id].hex }}
                     />
                     {PALETTE_BY_ID[c.id].label}: {c.percent}%
@@ -479,15 +479,15 @@ export function MaskInspector({
             </div>
 
             {/* Per-Source-Hex Remapper */}
-            <div className="flex flex-col gap-2 border-t border-zinc-200 pt-3">
+            <div className="flex flex-col gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-600">
+                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                   Source Color Mapping
                 </span>
                 <button
                   type="button"
                   onClick={handleResetFlag}
-                  className="inline-flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-900"
+                  className="inline-flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Reset to Auto
@@ -502,15 +502,15 @@ export function MaskInspector({
                   return (
                     <div
                       key={sc.hex}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 dark:border-zinc-800 dark:bg-zinc-950/70"
                     >
                       <div className="flex items-center gap-2">
                         <span
-                          className="h-5 w-5 shrink-0 rounded border border-zinc-300"
+                          className="h-5 w-5 shrink-0 rounded border border-zinc-300 dark:border-zinc-600"
                           style={{ backgroundColor: sc.hex }}
                         />
                         <div className="leading-tight">
-                          <div className="font-mono text-xs text-zinc-800">
+                          <div className="font-mono text-xs text-zinc-800 dark:text-zinc-200">
                             {sc.hex}
                           </div>
                           <div className="text-[10px] text-zinc-500">
@@ -530,8 +530,8 @@ export function MaskInspector({
                         }
                         className={`rounded-md border px-2 py-1 text-xs font-medium focus:outline-none ${
                           isOverridden
-                            ? 'border-amber-400 bg-amber-50 text-amber-900'
-                            : 'border-zinc-300 bg-white text-zinc-800'
+                            ? 'border-amber-400 bg-amber-50 text-amber-900 dark:border-amber-500/60 dark:bg-amber-950/40 dark:text-amber-200'
+                            : 'border-zinc-300 bg-white text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200'
                         }`}
                       >
                         {CANONICAL_COLORS.map((c) => (
@@ -560,13 +560,13 @@ export function MaskInspector({
               </div>
 
               {saveState.status === 'saved' && (
-                <div className="flex items-center gap-1.5 text-xs text-emerald-700">
+                <div className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400">
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                   <span>{saveState.message}</span>
                 </div>
               )}
               {saveState.status === 'error' && (
-                <div className="flex items-center gap-1.5 text-xs text-amber-700">
+                <div className="flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                   <span>{saveState.message}</span>
                 </div>
@@ -574,16 +574,16 @@ export function MaskInspector({
             </div>
 
             {/* Pairwise Green/Black AND Mask Tester */}
-            <div className="flex flex-col gap-2.5 border-t border-zinc-200 pt-3">
+            <div className="flex flex-col gap-2.5 border-t border-zinc-200 pt-3 dark:border-zinc-800">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600">
-                  <Layers className="h-3.5 w-3.5 text-emerald-600" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                  <Layers className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   Compare AND Mask With
                 </span>
                 <select
                   value={compareCode}
                   onChange={(e) => setCompareCode(e.target.value)}
-                  className="max-w-[180px] rounded-lg border border-zinc-300 bg-white px-2 py-1 text-xs text-zinc-800 focus:border-emerald-500 focus:outline-none"
+                  className="max-w-[180px] rounded-lg border border-zinc-300 bg-white px-2 py-1 text-xs text-zinc-800 focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
                 >
                   {allFlags.map((f) => (
                     <option key={f.code} value={f.code}>
@@ -594,17 +594,17 @@ export function MaskInspector({
               </div>
 
               {pairComparison && compareFlag && (
-                <div className="grid grid-cols-2 items-center gap-3 rounded-xl border border-zinc-200 bg-white p-2.5">
+                <div className="grid grid-cols-2 items-center gap-3 rounded-xl border border-zinc-200 bg-white p-2.5 dark:border-zinc-800 dark:bg-zinc-950/70">
                   <img
                     src={pairComparison.dataUrl}
                     alt={`AND mask of ${selectedFlag.name} and ${compareFlag.name}`}
-                    className="pixel-mask aspect-4/3 w-full rounded border border-zinc-300 bg-black"
+                    className="pixel-mask aspect-4/3 w-full rounded border border-zinc-300 bg-black dark:border-zinc-700"
                   />
                   <div className="flex flex-col gap-1">
-                    <span className="text-xs font-semibold text-zinc-800">
+                    <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
                       {selectedFlag.name} &amp; {compareFlag.name}
                     </span>
-                    <span className="font-mono text-lg font-bold text-emerald-600">
+                    <span className="font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400">
                       {pairComparison.matchPercent.toFixed(1)}%
                     </span>
                     <span className="text-[11px] text-zinc-500">

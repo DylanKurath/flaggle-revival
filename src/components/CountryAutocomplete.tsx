@@ -134,14 +134,14 @@ export function CountryAutocomplete({
           placeholder={placeholder}
           autoComplete="off"
           spellCheck={false}
-          className="w-full rounded-xl border border-zinc-300 bg-white py-3 pl-10 pr-4 text-sm text-zinc-900 shadow-xs placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 disabled:cursor-not-allowed disabled:bg-zinc-100 disabled:text-zinc-500"
+          className="w-full rounded-xl border border-zinc-300 bg-white py-3 pl-10 pr-4 text-sm text-zinc-900 shadow-xs placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 disabled:cursor-not-allowed disabled:bg-zinc-100 disabled:text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:disabled:bg-zinc-900/50 dark:disabled:text-zinc-600"
         />
       </div>
 
       {isOpen && !disabled && (
-        <div className="absolute z-30 mt-1.5 max-h-72 w-full overflow-y-auto rounded-xl border border-zinc-200 bg-white shadow-xl">
+        <div className="absolute z-30 mt-1.5 max-h-72 w-full overflow-y-auto rounded-xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-700 dark:bg-zinc-900">
           {matches.length === 0 ? (
-            <div className="px-4 py-3 text-sm text-zinc-500">
+            <div className="px-4 py-3 text-sm text-zinc-500 dark:text-zinc-400">
               {claudeMode
                 ? "Great question! That nation doesn't appear to exist in our curated sovereign tapestry — let's pivot and try another."
                 : 'No matching country or territory found.'}
@@ -160,24 +160,24 @@ export function CountryAutocomplete({
                       onClick={() => commitSelection(flag)}
                       className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-sm transition-colors ${
                         alreadyGuessed
-                          ? 'cursor-not-allowed text-zinc-400'
+                          ? 'cursor-not-allowed text-zinc-400 dark:text-zinc-500'
                           : isActive
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'text-zinc-800 hover:bg-zinc-50'
+                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+                            : 'text-zinc-800 hover:bg-zinc-50 dark:text-zinc-100 dark:hover:bg-zinc-800'
                       }`}
                     >
                       <div className="flex flex-col">
                         <span className="font-medium">{flag.name}</span>
                         {flag.aliases.length > 0 && query.trim().length > 0 && (
-                          <span className="text-xs text-zinc-400">
+                          <span className="text-xs text-zinc-400 dark:text-zinc-500">
                             {flag.aliases.slice(0, 2).join(', ')}
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs text-zinc-400">{flag.continent}</span>
+                        <span className="text-xs text-zinc-400 dark:text-zinc-500">{flag.continent}</span>
                         {alreadyGuessed && (
-                          <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-1.5 py-0.5 text-[11px] text-zinc-500">
+                          <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-1.5 py-0.5 text-[11px] text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
                             <Check className="h-3 w-3" />
                             {claudeMode ? 'Already Unpacked' : 'Guessed'}
                           </span>

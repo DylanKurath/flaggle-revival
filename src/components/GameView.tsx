@@ -399,24 +399,24 @@ export function GameView({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             {mode === 'daily' ? (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800">
-                <Calendar className="h-3.5 w-3.5 text-emerald-600" />
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                <Calendar className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 {claudeMode
                   ? `Today's Curated Tapestry · ${formatDateLabel(dailyInfo.dateKey)}`
                   : `Daily Flag · ${formatDateLabel(dailyInfo.dateKey)}`}
               </span>
             ) : (
               <>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-700">
-                  <Shuffle className="h-3.5 w-3.5 text-zinc-500" />
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
+                  <Shuffle className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
                   {claudeMode ? 'Bespoke Serendipity Mode' : 'Random Mode'}
                 </span>
                 <button
                   type="button"
                   onClick={() => restoreDailyRound(maskCacheVersion)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                 >
-                  <Calendar className="h-3.5 w-3.5 text-emerald-600" />
+                  <Calendar className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   {claudeMode ? "Return to Today's Curated Journey" : 'Daily Flag'}
                 </button>
               </>
@@ -434,19 +434,19 @@ export function GameView({
               }
               className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                 hardMode
-                  ? 'border-amber-400 bg-amber-50 text-amber-800'
-                  : 'border-zinc-300 bg-white text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900'
+                  ? 'border-amber-400 bg-amber-50 text-amber-800 dark:border-amber-500/50 dark:bg-amber-500/15 dark:text-amber-300'
+                  : 'border-zinc-300 bg-white text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
               }`}
             >
               <Skull
                 className={`h-3.5 w-3.5 ${
-                  hardMode ? 'text-amber-600' : 'text-zinc-400'
+                  hardMode ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-400 dark:text-zinc-500'
                 }`}
               />
               <span>{claudeMode ? 'Elevated Cognitive Friction' : 'Hard Mode'}</span>
               <span
                 className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
-                  hardMode ? 'bg-amber-500' : 'bg-zinc-300'
+                  hardMode ? 'bg-amber-500' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span
@@ -463,7 +463,7 @@ export function GameView({
               <button
                 type="button"
                 onClick={handleGiveUp}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-red-500/50 dark:hover:bg-red-950/40 dark:hover:text-red-300"
               >
                 <CircleX className="h-3.5 w-3.5" />
                 {claudeMode ? 'Gracefully Concede & Unpack' : 'Give Up'}
@@ -491,11 +491,11 @@ export function GameView({
         {/* Hero Display above the input */}
         {status === 'playing' ? (
           latestGuess === null ? (
-            <div className="flex flex-col items-center gap-4 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 text-center">
-              <div className="flex aspect-4/3 w-full max-w-[480px] items-center justify-center rounded-xl border-2 border-dashed border-zinc-300 bg-white shadow-xs">
+            <div className="flex flex-col items-center gap-4 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 text-center dark:border-zinc-800 dark:bg-zinc-900/60">
+              <div className="flex aspect-4/3 w-full max-w-[480px] items-center justify-center rounded-xl border-2 border-dashed border-zinc-300 bg-white shadow-xs dark:border-zinc-700 dark:bg-zinc-950">
                 <div className="flex flex-col items-center gap-2 px-4 text-zinc-400">
-                  <HelpCircle className="h-12 w-12 text-emerald-600/80" />
-                  <span className="text-sm font-semibold uppercase tracking-wider text-zinc-500">
+                  <HelpCircle className="h-12 w-12 text-emerald-600/80 dark:text-emerald-400/80" />
+                  <span className="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                     {isRestoringDaily
                       ? claudeMode
                         ? 'Seamlessly Rehydrating Your Daily Journey...'
@@ -509,7 +509,7 @@ export function GameView({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-zinc-600">
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block h-3 w-3 rounded-sm bg-emerald-500" />
                   {claudeMode
@@ -517,7 +517,7 @@ export function GameView({
                     : 'Green = matching color'}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block h-3 w-3 rounded-sm bg-zinc-950" />
+                  <span className="inline-block h-3 w-3 rounded-sm bg-zinc-950 dark:border dark:border-zinc-600" />
                   {claudeMode
                     ? 'Black — an exciting opportunity to pivot & iterate'
                     : 'Black = different color'}
@@ -525,9 +525,9 @@ export function GameView({
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-4 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 text-center">
+            <div className="flex flex-col items-center gap-4 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 text-center dark:border-zinc-800 dark:bg-zinc-900/60">
               {hardMode ? (
-                <div className="w-full max-w-[540px] overflow-hidden rounded-xl border border-zinc-300 bg-black shadow-md">
+                <div className="w-full max-w-[540px] overflow-hidden rounded-xl border border-zinc-300 bg-black shadow-md dark:border-zinc-700">
                   <img
                     src={latestGuess.comparison.dataUrl}
                     alt={`Latest guess color match mask for ${latestGuess.flag.name}`}
@@ -536,14 +536,14 @@ export function GameView({
                 </div>
               ) : (
                 <div className="grid w-full max-w-4xl grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div className="overflow-hidden rounded-xl border border-zinc-300 bg-white shadow-md">
+                  <div className="overflow-hidden rounded-xl border border-zinc-300 bg-white shadow-md dark:border-zinc-700">
                     <img
                       src={latestGuess.flag.flagUrl}
                       alt={latestGuess.flag.name}
                       className="block aspect-4/3 w-full object-cover"
                     />
                   </div>
-                  <div className="overflow-hidden rounded-xl border border-zinc-300 bg-black shadow-md">
+                  <div className="overflow-hidden rounded-xl border border-zinc-300 bg-black shadow-md dark:border-zinc-700">
                     <img
                       src={latestGuess.comparison.dataUrl}
                       alt={`Latest guess color match mask for ${latestGuess.flag.name}`}
@@ -555,16 +555,16 @@ export function GameView({
 
               <div className="flex flex-col items-center gap-1.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="rounded-md bg-zinc-200 px-2.5 py-0.5 font-mono text-sm font-medium text-zinc-700">
+                  <span className="rounded-md bg-zinc-200 px-2.5 py-0.5 font-mono text-sm font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                     #{latestGuess.guessNumber}
                   </span>
-                  <span className="text-2xl font-bold text-zinc-900">
+                  <span className="text-2xl font-bold text-zinc-900 dark:text-white">
                     {latestGuess.flag.name}
                   </span>
                 </div>
 
                 {claudeMode && (
-                  <p className="max-w-xl text-sm italic text-zinc-600">
+                  <p className="max-w-xl text-sm italic text-zinc-600 dark:text-zinc-400">
                     {
                       CLAUDE_GUESS_REACTIONS[
                         (latestGuess.guessNumber - 1) %
@@ -574,7 +574,7 @@ export function GameView({
                   </p>
                 )}
 
-                <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-zinc-500">
+                <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="inline-block h-3 w-3 rounded-sm bg-emerald-500" />
                     {claudeMode
@@ -582,7 +582,7 @@ export function GameView({
                       : 'Green = matching color'}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block h-3 w-3 rounded-sm bg-zinc-950" />
+                    <span className="inline-block h-3 w-3 rounded-sm bg-zinc-950 dark:border dark:border-zinc-600" />
                     {claudeMode
                       ? 'Black — an exciting opportunity to pivot & iterate'
                       : 'Black = different color'}
@@ -595,15 +595,15 @@ export function GameView({
           <div
             className={`flex flex-col items-center gap-4 rounded-2xl border p-6 sm:p-8 text-center ${
               status === 'won'
-                ? 'border-emerald-300 bg-emerald-50/70'
-                : 'border-zinc-200 bg-zinc-50'
+                ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-500/40 dark:bg-emerald-950/30'
+                : 'border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/70'
             }`}
           >
             <div className="flex items-center gap-2 text-base font-semibold">
               {status === 'won' ? (
                 <>
-                  <Sparkles className="h-5 w-5 text-emerald-600" />
-                  <span className="text-emerald-800">
+                  <Sparkles className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                  <span className="text-emerald-800 dark:text-emerald-300">
                     {claudeMode
                       ? `You're absolutely right!! You seamlessly orchestrated the solution in ${guesses.length} thoughtfully crafted ${
                           guesses.length === 1 ? 'guess' : 'guesses'
@@ -619,8 +619,8 @@ export function GameView({
                 </>
               ) : (
                 <>
-                  <Flag className="h-5 w-5 text-zinc-500" />
-                  <span className="text-zinc-600">
+                  <Flag className="h-5 w-5 text-zinc-500 dark:text-zinc-400" />
+                  <span className="text-zinc-600 dark:text-zinc-300">
                     {claudeMode
                       ? "That was a genuinely nuanced puzzle — let's unpack the mystery flag together:"
                       : mode === 'daily'
@@ -634,14 +634,14 @@ export function GameView({
             <img
               src={targetFlag.flagUrl}
               alt={targetFlag.name}
-              className="aspect-4/3 w-full max-w-[510px] rounded-xl border border-zinc-300 object-cover shadow-md"
+              className="aspect-4/3 w-full max-w-[510px] rounded-xl border border-zinc-300 object-cover shadow-md dark:border-zinc-700"
             />
 
             <div>
-              <h2 className="text-2xl font-bold text-zinc-900">
+              <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
                 {targetFlag.name}
               </h2>
-              <p className="mt-0.5 text-sm text-zinc-500">
+              <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
                 {claudeMode
                   ? `Nestled within the vibrant tapestry of ${targetFlag.continent}${
                       targetFlag.capital
@@ -669,7 +669,7 @@ export function GameView({
                 <button
                   type="button"
                   onClick={() => onInspectFlag(targetFlag.code)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                 >
                   <SlidersHorizontal className="h-4 w-4" />
                   Inspect Color Mask
@@ -701,7 +701,7 @@ export function GameView({
 
         {/* Guesses List */}
         <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between text-xs text-zinc-500">
+          <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
             <span className="font-semibold uppercase tracking-wider">
               {claudeMode
                 ? `Your Iterative Journey (${guesses.length} Thoughtful ${
@@ -712,7 +712,7 @@ export function GameView({
           </div>
 
           {guesses.length === 0 ? (
-            <div className="rounded-2xl border border-zinc-200 bg-zinc-50/60 px-6 py-10 text-center text-sm text-zinc-500">
+            <div className="rounded-2xl border border-zinc-200 bg-zinc-50/60 px-6 py-10 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-400">
               {claudeMode
                 ? "I'd be happy to help you uncover today's flag! Simply enter any nation above — it's not just pixel comparison, it's a comprehensive, nuanced exploration of shared chromatic truth. Let's dive in!"
                 : "You haven't made any guesses yet."}
@@ -724,14 +724,14 @@ export function GameView({
                   key={entry.flag.code}
                   className={`flex flex-col items-center gap-4 rounded-2xl border p-4 sm:flex-row ${
                     entry.isCorrect
-                      ? 'border-emerald-300 bg-emerald-50/70'
-                      : 'border-zinc-200 bg-white shadow-xs'
+                      ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-500/40 dark:bg-emerald-950/30'
+                      : 'border-zinc-200 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900/70'
                   }`}
                 >
                   {/* Guessed Flag (normal mode) + Green & Black Comparison Mask */}
                   <div className="flex shrink-0 items-center gap-3">
                     {!hardMode && (
-                      <div className="overflow-hidden rounded-lg border border-zinc-300 bg-white shadow-xs">
+                      <div className="overflow-hidden rounded-lg border border-zinc-300 bg-white shadow-xs dark:border-zinc-700">
                         <img
                           src={entry.flag.flagUrl}
                           alt={entry.flag.name}
@@ -739,7 +739,7 @@ export function GameView({
                         />
                       </div>
                     )}
-                    <div className="overflow-hidden rounded-lg border border-zinc-300 bg-black shadow-xs">
+                    <div className="overflow-hidden rounded-lg border border-zinc-300 bg-black shadow-xs dark:border-zinc-700">
                       <img
                         src={entry.comparison.dataUrl}
                         alt={`Color match mask for ${entry.flag.name}`}
@@ -754,14 +754,14 @@ export function GameView({
 
                   {/* Guess Number & Name */}
                   <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-2.5 sm:justify-start">
-                    <span className="rounded-md bg-zinc-100 px-2.5 py-0.5 font-mono text-sm text-zinc-600">
+                    <span className="rounded-md bg-zinc-100 px-2.5 py-0.5 font-mono text-sm text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                       #{entry.guessNumber}
                     </span>
-                    <h3 className="text-xl font-bold text-zinc-900">
+                    <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
                       {entry.flag.name}
                     </h3>
                     {entry.isCorrect && (
-                      <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+                      <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
                         {claudeMode ? "You're Absolutely Right!" : 'Correct!'}
                       </span>
                     )}
@@ -776,21 +776,21 @@ export function GameView({
       {/* Right Sidebar: Always-visible Hints Panel (Normal Mode only) */}
       {!hardMode && (
         <aside className="mx-auto w-full max-w-5xl xl:sticky xl:top-20 xl:mx-0 xl:w-full xl:max-w-72 xl:justify-self-start">
-          <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-4">
+          <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-800">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
                 <button
                   type="button"
                   onClick={onToggleClaudeMode}
                   aria-label="Hints"
                   className="inline-flex items-center justify-center rounded p-0 text-amber-500 focus:outline-none"
                 >
-                  <Lightbulb className="h-4 w-4 text-amber-500" />
+                  <Lightbulb className="h-4 w-4 text-amber-500 dark:text-amber-400" />
                 </button>
                 {claudeMode ? 'Thoughtful Insights' : 'Hints'}
               </span>
               {availableUnrevealedCount > 0 && status === 'playing' && (
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
                   {claudeMode
                     ? `${availableUnrevealedCount} ready to unpack`
                     : `${availableUnrevealedCount} available`}
@@ -799,7 +799,7 @@ export function GameView({
             </div>
 
             {/* Countdown to next hint */}
-            <div className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-600">
+            <div className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-400">
               {status !== 'playing' ? (
                 <span>
                   {claudeMode
@@ -810,7 +810,7 @@ export function GameView({
                 claudeMode ? (
                   <>
                     Delving deeper — your next nuanced insight unlocks in{' '}
-                    <strong className="text-emerald-700">
+                    <strong className="text-emerald-700 dark:text-emerald-400">
                       {nextLockedHint.unlockAt - guesses.length} more strategic{' '}
                       {nextLockedHint.unlockAt - guesses.length === 1
                         ? 'guess'
@@ -820,7 +820,7 @@ export function GameView({
                 ) : (
                   <>
                     Next hint in{' '}
-                    <strong className="text-emerald-700">
+                    <strong className="text-emerald-700 dark:text-emerald-400">
                       {nextLockedHint.unlockAt - guesses.length}{' '}
                       {nextLockedHint.unlockAt - guesses.length === 1
                         ? 'guess'
@@ -829,7 +829,7 @@ export function GameView({
                   </>
                 )
               ) : (
-                <span className="font-medium text-emerald-700">
+                <span className="font-medium text-emerald-700 dark:text-emerald-400">
                   {claudeMode
                     ? "All comprehensive insights unlocked — let's leverage them!"
                     : 'All hints unlocked!'}
@@ -851,9 +851,9 @@ export function GameView({
                   return (
                     <div
                       key={hint.id}
-                      className="flex flex-col gap-1 rounded-xl border border-emerald-200 bg-white px-3 py-2.5 shadow-2xs"
+                      className="flex flex-col gap-1 rounded-xl border border-emerald-200 bg-white px-3 py-2.5 shadow-2xs dark:border-emerald-500/30 dark:bg-zinc-950/80"
                     >
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
                         {displayLabel}
                       </span>
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -862,13 +862,13 @@ export function GameView({
                             {hint.colorDots.map((hex, i) => (
                               <span
                                 key={`${hex}-${i}`}
-                                className="h-3 w-3 rounded-full border border-zinc-300"
+                                className="h-3 w-3 rounded-full border border-zinc-300 dark:border-zinc-600"
                                 style={{ backgroundColor: hex }}
                               />
                             ))}
                           </span>
                         )}
-                        <span className="text-sm font-semibold text-zinc-900">
+                        <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                           {hint.value}
                         </span>
                       </div>
@@ -882,19 +882,19 @@ export function GameView({
                       key={hint.id}
                       type="button"
                       onClick={() => handleRevealHint(hint.id)}
-                      className="flex w-full items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-left transition-colors hover:border-amber-400 hover:bg-amber-100/80"
+                      className="flex w-full items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-left transition-colors hover:border-amber-400 hover:bg-amber-100/80 dark:border-amber-500/40 dark:bg-amber-500/15 dark:hover:border-amber-400/60 dark:hover:bg-amber-500/25"
                     >
                       <div className="flex flex-col">
-                        <span className="text-xs font-bold text-amber-900">
+                        <span className="text-xs font-bold text-amber-900 dark:text-amber-200">
                           {displayLabel}
                         </span>
-                        <span className="text-[11px] font-medium text-amber-700">
+                        <span className="text-[11px] font-medium text-amber-700 dark:text-amber-300/90">
                           {claudeMode
                             ? 'Ready to delve in — click to unpack!'
                             : 'Available · Click to reveal'}
                         </span>
                       </div>
-                      <Eye className="h-4 w-4 shrink-0 text-amber-700" />
+                      <Eye className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
                     </button>
                   );
                 }
@@ -902,10 +902,10 @@ export function GameView({
                 return (
                   <div
                     key={hint.id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-100/70 px-3 py-2.5 text-zinc-400"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-100/70 px-3 py-2.5 text-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/50 dark:text-zinc-500"
                   >
                     <div className="flex flex-col">
-                      <span className="text-xs font-semibold text-zinc-500">
+                      <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
                         {displayLabel}
                       </span>
                       <span className="text-[11px]">
@@ -920,7 +920,7 @@ export function GameView({
                             : `${remaining} ${remaining === 1 ? 'guess' : 'guesses'} left`}
                       </span>
                     </div>
-                    <Lock className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+                    <Lock className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-600" />
                   </div>
                 );
               })}

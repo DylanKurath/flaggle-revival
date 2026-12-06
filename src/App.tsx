@@ -26,6 +26,7 @@ export function App() {
   );
   const [maskCacheVersion, setMaskCacheVersion] = useState(0);
   const [inspectTargetCode, setInspectTargetCode] = useState<string | null>(null);
+  const [claudeMode, setClaudeMode] = useState(false);
 
   function handleInspectFlag(code: string) {
     if (!IS_DEV) return;
@@ -62,7 +63,17 @@ export function App() {
             <div>
               <h1 className="text-base font-extrabold tracking-tight text-zinc-900">
                 FLAGGLE <span className="text-emerald-600">REVIVAL</span>
+                {claudeMode && (
+                  <span className="ml-1.5 font-semibold text-zinc-500">
+                    — Reimagined
+                  </span>
+                )}
               </h1>
+              {claudeMode && (
+                <p className="text-[11px] text-zinc-500">
+                  It&apos;s not just a flag game — it&apos;s a thoughtfully crafted, production-ready vexillological experience.
+                </p>
+              )}
             </div>
           </div>
 
@@ -104,6 +115,8 @@ export function App() {
             allFlags={flags}
             maskCacheVersion={maskCacheVersion}
             onInspectFlag={IS_DEV ? handleInspectFlag : undefined}
+            claudeMode={claudeMode}
+            onToggleClaudeMode={() => setClaudeMode((v) => !v)}
           />
         ) : (
           <MaskInspector

@@ -8,6 +8,7 @@ interface CountryAutocompleteProps {
   disabled?: boolean;
   onSelect: (flag: FlagEntry) => void;
   placeholder?: string;
+  claudeMode?: boolean;
 }
 
 function normalizeText(value: string): string {
@@ -24,6 +25,7 @@ export function CountryAutocomplete({
   disabled = false,
   onSelect,
   placeholder = 'Type a country or territory name...',
+  claudeMode = false,
 }: CountryAutocompleteProps) {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
@@ -140,7 +142,9 @@ export function CountryAutocomplete({
         <div className="absolute z-30 mt-1.5 max-h-72 w-full overflow-y-auto rounded-xl border border-zinc-200 bg-white shadow-xl">
           {matches.length === 0 ? (
             <div className="px-4 py-3 text-sm text-zinc-500">
-              No matching country or territory found.
+              {claudeMode
+                ? "Great question! That nation doesn't appear to exist in our curated sovereign tapestry — let's pivot and try another."
+                : 'No matching country or territory found.'}
             </div>
           ) : (
             <ul role="listbox" className="py-1">
@@ -175,7 +179,7 @@ export function CountryAutocomplete({
                         {alreadyGuessed && (
                           <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-1.5 py-0.5 text-[11px] text-zinc-500">
                             <Check className="h-3 w-3" />
-                            Guessed
+                            {claudeMode ? 'Already Unpacked' : 'Guessed'}
                           </span>
                         )}
                       </div>
